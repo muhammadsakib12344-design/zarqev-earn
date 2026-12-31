@@ -2,163 +2,291 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ZARQEV EARN</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:var(--bg);
- color:var(--text);
- --bg:#080e1c;
- --card:#14233d;
+:root{
+ --bg:#070d1b;
+ --card:#111e35;
+ --card2:#172944;
  --text:#fff;
- --muted:#9bb5d3;
- --blue:#168cff;
+ --muted:#91a6c5;
+ --blue:#238cff;
+ --line:#ffffff12;
 }
 body.light{
- --bg:#f1f5fc;
+ --bg:#edf3fc;
  --card:#fff;
- --text:#15243c;
- --muted:#65758c;
- --blue:#0879e8;
+ --card2:#f2f6ff;
+ --text:#17243c;
+ --muted:#687b98;
+ --line:#17243c15;
 }
-header{padding:22px;background:var(--card)}
-.logo{font-size:25px;font-weight:bold;color:var(--blue)}
-header p{color:var(--muted)}
-main{padding:16px;padding-bottom:90px}
-.card{
- background:var(--card);
- border-radius:16px;
- padding:18px;
- margin-bottom:15px;
- border:1px solid #7185a322;
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Arial,sans-serif;
+ transition:.25s;
 }
-h2{font-size:19px}
-.muted{color:var(--muted)}
-.balance{font-size:30px;color:var(--blue);font-weight:bold}
-button{
- border:0;border-radius:10px;
- padding:12px 15px;
- background:var(--blue);
- color:white;font-weight:bold;
+header{
+ padding:23px 20px 20px;
+ background:linear-gradient(135deg,#102b50,#081329);
+ border-bottom:1px solid #238cff44;
 }
-nav{
- position:fixed;bottom:0;left:0;right:0;
- display:flex;justify-content:space-around;
- background:var(--card);padding:10px 2px;
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:24px;font-weight:900;letter-spacing:1px;color:#53adff}
+.subtitle{font-size:12px;color:#a5bddc;margin-top:7px}
+.theme{
+ background:#203b5d;color:white;
+ border:1px solid #438bce;
+ border-radius:12px;padding:11px;
+ font-size:17px;
 }
-nav button{font-size:11px;padding:10px 7px}
+main{padding:17px 16px 100px;max-width:600px;margin:auto}
 section{display:none}
 section.active{display:block}
-.notice{color:#e8a92c;font-size:13px;line-height:1.6}
+.card{
+ background:var(--card);
+ border:1px solid var(--line);
+ border-radius:19px;
+ padding:19px;
+ margin-bottom:15px;
+ box-shadow:0 8px 25px #00000012;
+}
+.hero{
+ background:linear-gradient(135deg,#086bd2,#1645a2,#112b61);
+ border:1px solid #5bb5ff55;
+ border-radius:22px;
+ padding:23px;
+ position:relative;
+ overflow:hidden;
+ box-shadow:0 12px 30px #006bdb33;
+}
+.hero:after{
+ content:"";
+ position:absolute;
+ width:150px;height:150px;
+ border:25px solid #ffffff12;
+ border-radius:50%;
+ right:-45px;top:-55px;
+}
+.hero small{color:#d4eaff}
+.hero h2{font-size:22px;margin:12px 0}
+.hero p{color:#d4eaff;font-size:13px}
+.balance{
+ font-size:34px;font-weight:900;
+ margin:17px 0 5px;
+}
+.label{font-size:12px;color:#c4ddff}
+h2{font-size:18px;margin-top:0}
+.muted{color:var(--muted);font-size:13px}
+.profile{display:flex;align-items:center;gap:14px}
+.avatar{
+ width:53px;height:53px;border-radius:17px;
+ background:linear-gradient(135deg,#168cff,#754bff);
+ display:grid;place-items:center;
+ font-size:24px;
+}
+.profile-name{font-weight:bold;font-size:16px}
+.grid{
+ display:grid;grid-template-columns:1fr 1fr;gap:12px;
+}
+.action{
+ background:var(--card2);
+ border:1px solid var(--line);
+ padding:17px 12px;
+ border-radius:17px;
+ color:var(--text);
+ text-align:left;
+}
+.action .ico{
+ width:43px;height:43px;
+ background:linear-gradient(135deg,#167ce9,#2350a9);
+ color:white;border-radius:13px;
+ display:grid;place-items:center;
+ margin-bottom:12px;
+}
+.ico svg{width:23px;height:23px;stroke:white;fill:none;stroke-width:1.8}
+.action strong{font-size:14px}
+.action p{font-size:11px;color:var(--muted);margin-bottom:0}
+.notice{
+ background:#382c12;
+ border:1px solid #8b6a23;
+ border-radius:13px;
+ padding:13px;
+ color:#ffdc86;
+ font-size:12px;
+ line-height:1.7;
+}
+body.light .notice{background:#fff5d9;color:#79520a}
+.nav{
+ position:fixed;bottom:0;left:0;right:0;
+ display:flex;justify-content:space-around;
+ padding:9px 3px calc(9px + env(safe-area-inset-bottom));
+ background:var(--card);
+ border-top:1px solid var(--line);
+ z-index:5;
+}
+.nav button{
+ background:transparent;color:var(--muted);
+ border:0;display:flex;flex-direction:column;
+ align-items:center;gap:5px;
+ font-size:10px;padding:5px 9px;
+}
+.nav svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8}
+.nav button.active{
+ color:#48a7ff;
+ background:#238cff18;
+ border-radius:11px;
+}
+.primary{
+ border:0;border-radius:12px;
+ background:linear-gradient(110deg,#168cff,#345ce8);
+ color:white;padding:13px 19px;font-weight:bold;
+}
+.page-title{font-size:23px;margin:8px 0 17px}
 </style>
 </head>
 <body>
 
 <header>
+<div class="top">
+<div>
 <div class="logo">ZARQEV EARN</div>
-<p>Earn • Complete Tasks • Get Rewards</p>
-<button onclick="toggleTheme()">Change Theme</button>
+<div class="subtitle">YOUR REWARD JOURNEY STARTS HERE</div>
+</div>
+<button class="theme" onclick="toggleTheme()" id="theme">☀️</button>
+</div>
 </header>
 
 <main>
 
 <section id="home" class="active">
-<div class="card">
-<h2>Welcome to ZARQEV EARN!</h2>
-<p class="muted">Your earning journey starts here.</p>
-</div>
-
-<div class="card">
-<h2>My Balance</h2>
+<div class="hero">
+<small>WELCOME TO ZARQEV EARN</small>
+<h2>Earn More. Achieve More.</h2>
+<p>Your journey to rewards begins today.</p>
+<div class="label">TOTAL BALANCE</div>
 <div class="balance">0.00 ৳</div>
-<p class="muted">Available Balance</p>
+<div class="label">Available Balance</div>
 </div>
 
-<div class="card">
-<h2>My Profile</h2>
-<p id="username">Loading user...</p>
-<p id="userid" class="muted">Telegram ID: Loading...</p>
+<div class="card" style="margin-top:16px">
+<div class="profile">
+<div class="avatar">👤</div>
+<div>
+<div class="profile-name" id="username">Welcome, User!</div>
+<div class="muted" id="userid">Telegram User</div>
+</div>
+</div>
+</div>
+
+<h2>Quick Actions</h2>
+<div class="grid">
+<button class="action" onclick="show('tasks')">
+<div class="ico"><svg viewBox="0 0 24 24"><path d="M9 5h6M9 12h6M9 19h6M5 5h.01M5 12h.01M5 19h.01"/></svg></div>
+<strong>Daily Tasks</strong><p>Complete tasks</p>
+</button>
+<button class="action" onclick="show('wallet')">
+<div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 9h18M16 15h2"/></svg></div>
+<strong>My Wallet</strong><p>Manage balance</p>
+</button>
+<button class="action" onclick="show('earnings')">
+<div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 8.5c-.8-1-5-1-5 1s4 1.5 4 3-4 2-5 0"/></svg></div>
+<strong>Earnings</strong><p>View earnings</p>
+</button>
+<button class="action" onclick="show('referral')">
+<div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg></div>
+<strong>Invite Friends</strong><p>Earn with friends</p>
+</button>
 </div>
 </section>
 
 <section id="tasks">
+<div class="page-title">📋 Daily Tasks</div>
 <div class="card">
 <h2>Available Tasks</h2>
-<p>Tasks will appear here.</p>
-<p class="notice">
-আপনার টাস্কের ব্যালেন্স ২৪ ঘণ্টার মধ্যে যোগ না হলে অ্যাডমিন সাপোর্টে যোগাযোগ করুন।
-</p>
+<p class="muted">Your available tasks will appear here.</p>
+<div class="notice">আপনার টাস্কের ব্যালেন্স ২৪ ঘণ্টার মধ্যে যোগ না হলে অ্যাডমিন সাপোর্টে যোগাযোগ করুন।</div>
 </div>
 </section>
 
 <section id="earnings">
+<div class="page-title">💰 My Earnings</div>
 <div class="card">
-<h2>My Earnings</h2>
-<div class="balance">0.00 ৳</div>
-<p class="muted">Earning history will appear here.</p>
+<h2>Total Earnings</h2>
+<div class="balance" style="color:#238cff">0.00 ৳</div>
+<p class="muted">Your earning history will appear here.</p>
 </div>
 </section>
 
 <section id="wallet">
+<div class="page-title">👛 My Wallet</div>
 <div class="card">
-<h2>My Wallet</h2>
-<p>Available Balance: 0.00 ৳</p>
-<p class="muted">Withdrawal system is not active yet.</p>
+<h2>Wallet Balance</h2>
+<div class="balance" style="color:#238cff">0.00 ৳</div>
+<p class="muted">Your withdrawal options will appear here.</p>
 </div>
 </section>
 
 <section id="referral">
+<div class="page-title">🎁 Invite Friends</div>
 <div class="card">
-<h2>Invite Friends</h2>
-<p>Invite your friends to ZARQEV EARN.</p>
+<h2>Invite & Earn</h2>
+<p class="muted">Invite your friends to join ZARQEV EARN.</p>
 </div>
 </section>
 
 </main>
 
-<nav>
-<button onclick="show('home')">Home</button>
-<button onclick="show('tasks')">Tasks</button>
-<button onclick="show('earnings')">Earnings</button>
-<button onclick="show('wallet')">Wallet</button>
-<button onclick="show('referral')">Invite</button>
-</nav>
+<div class="nav">
+<button class="active" data-id="home" onclick="show('home')">
+<svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v10h-6v-6H9v6H3z"/></svg>Home
+</button>
+<button data-id="tasks" onclick="show('tasks')">
+<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Tasks
+</button>
+<button data-id="earnings" onclick="show('earnings')">
+<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 8.5c-.8-1-5-1-5 1s4 1.5 4 3-4 2-5 0"/></svg>Earnings
+</button>
+<button data-id="wallet" onclick="show('wallet')">
+<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 9h18M16 15h2"/></svg>Wallet
+</button>
+<button data-id="referral" onclick="show('referral')">
+<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6M16 12l2 2 4-5"/></svg>Invite
+</button>
+</div>
 
 <script>
-const tg = window.Telegram.WebApp;
+const tg=window.Telegram.WebApp;
 tg.ready();
 tg.expand();
 
-const user = tg.initDataUnsafe?.user;
-
+const user=tg.initDataUnsafe?.user;
 if(user){
- document.getElementById('username').textContent =
- 'Name: ' + (user.first_name || 'User');
-
- document.getElementById('userid').textContent =
- 'Telegram ID: ' + user.id;
+ document.getElementById('username').textContent=
+ 'Hello, '+(user.first_name||'User')+'!';
+ document.getElementById('userid').textContent=
+ 'Telegram ID: '+user.id;
 }else{
- document.getElementById('username').textContent =
- 'Please open this app from Telegram.';
- document.getElementById('userid').textContent =
- 'Telegram ID: Not available';
+ document.getElementById('username').textContent='Welcome, User!';
+ document.getElementById('userid').textContent='Open from Telegram';
 }
 
 function show(id){
- document.querySelectorAll('main section').forEach(s=>{
-  s.classList.remove('active');
- });
+ document.querySelectorAll('main section').forEach(s=>s.classList.remove('active'));
  document.getElementById(id).classList.add('active');
+ document.querySelectorAll('.nav button').forEach(b=>{
+ b.classList.toggle('active',b.dataset.id===id);
+ });
+ window.scrollTo(0,0);
 }
-
 function toggleTheme(){
  document.body.classList.toggle('light');
+ document.getElementById('theme').textContent=
+ document.body.classList.contains('light')?'🌙':'☀️';
 }
 </script>
-
 </body>
 </html>
