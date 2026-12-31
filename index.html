@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZARQEV EARN</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#080e1c;
+ color:white;
+}
+header{
+ padding:22px;
+ background:#101c33;
+ border-bottom:1px solid #20385c;
+}
+.logo{color:#36a9ff;font-size:25px;font-weight:bold}
+header p{color:#9bb5d3;margin-bottom:0}
+main{padding:18px;padding-bottom:90px}
+.card{
+ background:#14233d;
+ border:1px solid #263e60;
+ border-radius:15px;
+ padding:18px;
+ margin-bottom:15px;
+}
+.balance{font-size:30px;color:#36a9ff;font-weight:bold}
+h2{font-size:19px}
+button{
+ background:#168cff;
+ border:0;
+ border-radius:10px;
+ padding:12px 18px;
+ color:white;
+ font-weight:bold;
+}
+nav{
+ position:fixed;
+ bottom:0;
+ left:0;
+ right:0;
+ display:flex;
+ justify-content:space-around;
+ background:#101c33;
+ padding:15px 3px;
+}
+nav button{padding:10px 8px;font-size:12px}
+.notice{color:#ffd36b;font-size:13px;line-height:1.6}
+section{display:none}
+section.active{display:block}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">ZARQEV EARN</div>
+<p>Earn • Complete Tasks • Get Rewards</p>
+</header>
+
+<main>
+<section id="home" class="active">
+<div class="card">
+<h2>Welcome to ZARQEV EARN</h2>
+<p>Your earning journey starts here!</p>
+</div>
+<div class="card">
+<h2>Your Balance</h2>
+<div class="balance">0.00 ৳</div>
+<p>Total Available Balance</p>
+</div>
+<div class="card">
+<h2>Daily Tasks</h2>
+<p>Complete tasks and earn rewards.</p>
+<button onclick="show('tasks')">View Tasks</button>
+</div>
+</section>
+
+<section id="tasks">
+<div class="card">
+<h2>Available Tasks</h2>
+<p>Tasks will appear here.</p>
+<p class="notice">আপনার টাস্কের ব্যালেন্স ২৪ ঘণ্টার মধ্যে যোগ না হলে অ্যাডমিন সাপোর্টে যোগাযোগ করুন।</p>
+</div>
+</section>
+
+<section id="earnings">
+<div class="card">
+<h2>My Earnings</h2>
+<div class="balance">0.00 ৳</div>
+<p>Your earning history will appear here.</p>
+</div>
+</section>
+
+<section id="wallet">
+<div class="card">
+<h2>My Wallet</h2>
+<p>Available Balance: 0.00 ৳</p>
+<button onclick="alert('Wallet setup coming soon!')">Withdraw</button>
+</div>
+</section>
+
+<section id="referral">
+<div class="card">
+<h2>Invite Friends</h2>
+<p>Invite your friends to ZARQEV EARN.</p>
+</div>
+</section>
+</main>
+
+<nav>
+<button onclick="show('home')">Home</button>
+<button onclick="show('tasks')">Tasks</button>
+<button onclick="show('earnings')">Earnings</button>
+<button onclick="show('wallet')">Wallet</button>
+<button onclick="show('referral')">Invite</button>
+</nav>
+
+<script>
+function show(id){
+ document.querySelectorAll('main section').forEach(s=>{
+  s.classList.remove('active');
+ });
+ document.getElementById(id).classList.add('active');
+}
+</script>
+
+</body>
+</html>
